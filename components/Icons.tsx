@@ -5,7 +5,7 @@ import * as Icons from '@icons-pack/react-simple-icons';
 // 1回あたりに追加表示するアイコン数
 const ITEMS_PER_PAGE = 100;
 
-export default function IconGallery() {
+export default function IconGallery({onSelect}: {onSelect: (name: string) => void}) {
   const [searchTerm, setSearchTerm] = useState('');
   const [visibleCount, setVisibleCount] = useState(ITEMS_PER_PAGE);
 
@@ -43,14 +43,11 @@ export default function IconGallery() {
 
   return (
     <div style={{ padding: '24px', fontFamily: 'sans-serif' }}>
-      <h1 style={{ fontSize: '24px', marginBottom: '16px' }}>
-        Simple Icons 一覧 ({filteredIcons.length}個)
-      </h1>
 
       {/* 検索入力欄 */}
       <input
         type="text"
-        placeholder="ブランド名で検索 (例: GitHub, React)..."
+        placeholder="Search..."
         value={searchTerm}
         onChange={(e) => setSearchTerm(e.target.value)}
         style={{
@@ -94,9 +91,10 @@ export default function IconGallery() {
                 width: '80px',
                 textAlign: 'center',
               }}
+              onClick={() => onSelect(name)}
             >
               {/* 各アイコンのデフォルト公式カラーを使用する場合は color="default" */}
-              <Component size={40} color="default" />
+              <Component size={40} color="black" />
             </div>
           );
         })}
@@ -110,14 +108,14 @@ export default function IconGallery() {
             style={{
               padding: '10px 24px',
               fontSize: '16px',
-              backgroundColor: '#0070f3',
+              backgroundColor: 'black',
               color: '#fff',
               border: 'none',
               borderRadius: '5px',
               cursor: 'pointer',
             }}
           >
-            もっと読み込む
+            More...
           </button>
         </div>
       )}

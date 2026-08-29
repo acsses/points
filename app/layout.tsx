@@ -2,21 +2,10 @@ import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 
-import { SidebarProvider, SidebarTrigger,SidebarHeader,SidebarContent } from "@/components/ui/sidebar"
+import { SidebarProvider, SidebarTrigger } from "@/components/ui/sidebar"
 import { Sidebar } from "@/components/ui/sidebar" // 作成されるコンポーネント
 
-import {
-  Dialog,
-  DialogContent,
-  DialogDescription,
-  DialogHeader,
-  DialogTitle,
-  DialogTrigger,
-  DialogFooter,
-} from "@/components/ui/dialog"
-import { Button } from "@/components/ui/button"
-
-import IconGallery from "@/components/Icons"
+import ControlPanel from "@/components/controlpanel"
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -42,38 +31,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <body>
       <SidebarProvider>
         <Sidebar >
-          <SidebarHeader className="p-4 border-b">
-            <div className="flex items-center gap-2 font-semibold">
-              <div className="size-6 rounded bg-primary" />
-              <span>My Application</span>
-            </div>
-          </SidebarHeader>
-
-          <SidebarContent >
-            <Dialog>
-              {/* モーダルを開くトリガーボタン */}
-              <DialogTrigger asChild>
-                <Button variant="outline">モーダルを開く</Button>
-              </DialogTrigger>
-
-              {/* モーダルの中身 */}
-              <DialogContent className="sm:max-w-[80vw] max-h-[85vh] overflow-y-auto">
-                <DialogHeader>
-                  <DialogTitle>プロファイルの編集</DialogTitle>
-                  <DialogDescription>
-                    アカウントの変更内容を入力してください。完了したら保存をクリックします。
-                  </DialogDescription>
-                </DialogHeader>
-
-                {/* ここにフォームなどのコンポーネントを自由に入れます */}
-                <IconGallery/>
-
-                <DialogFooter>
-                  <Button type="submit">変更を保存</Button>
-                </DialogFooter>
-              </DialogContent>
-            </Dialog>
-          </SidebarContent>
+          <ControlPanel />
         </Sidebar>
         <main className="w-full bg-white dark:bg-black sm:items-start h-[100vh]">
           <SidebarTrigger />

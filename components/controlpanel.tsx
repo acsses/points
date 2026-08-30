@@ -1,6 +1,5 @@
 'use client'
-import { SidebarProvider, SidebarTrigger,SidebarHeader,SidebarContent } from "@/components/ui/sidebar"
-import { Sidebar } from "@/components/ui/sidebar" // 作成されるコンポーネント
+import { SidebarHeader,SidebarContent } from "@/components/ui/sidebar"
 
 import {
   Dialog,

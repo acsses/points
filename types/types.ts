@@ -1,14 +1,14 @@
 export type Point ={
-    id: number;
-    name: string;
-    data: {label: string};
-    value: number;
-    icon: string;
+    id?: string;
+    name?: string;
+    data?: {label: string};
+    value?: number;
+    icon?: string;
 }
 
 export type PointLink = {
-    id: number;
-    source: number;
-    target: number;
+    id: string;
+    source: string;
+    target: string;
     rate: number;
 }

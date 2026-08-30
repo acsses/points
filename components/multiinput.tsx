@@ -6,7 +6,7 @@ import { Button } from "@/components/ui/button"
 import { Plus, Trash2 } from "lucide-react" // アイコン用（必要に応じて）
 import {SelectMenu} from "@/components/SelectMenu"
 
-export default function DynamicInputList() {
+export default function DynamicInputList({onSave}:{onSave:(data:{ from: string; fromAmount: number; to: string; toAmount: number }[])=>void}) {
   // 入力値を管理する文字列の配列（初期値として空の入力を1つ用意）
   const [inputs, setInputs] = useState<{ from: string; fromAmount: number; to: string; toAmount: number }[]>([])
 
@@ -37,7 +37,7 @@ export default function DynamicInputList() {
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault()
     console.log("送信されたデータ:", inputs)
-    alert(JSON.stringify(inputs, null, 2))
+    onSave(inputs)
   }
 
   return (

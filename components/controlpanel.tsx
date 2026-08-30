@@ -15,6 +15,7 @@ import { Button } from "@/components/ui/button"
 
 import IconGallery from "@/components/Icons"
 import DynamicInputList from "@/components/multiinput"
+import { Input } from "@/components/ui/input"
 
 export default function ControlPanel() {
   return (
@@ -47,6 +48,16 @@ export default function ControlPanel() {
             </DialogFooter>
           </DialogContent>
         </Dialog>
+        <Input
+          type="text"
+          placeholder="Name"
+          className="mb-2"
+        />
+        <Input
+          type="number"
+          placeholder="Amount"
+          className="mb-2"
+        />
         <DynamicInputList />
       </SidebarContent>
     </div>

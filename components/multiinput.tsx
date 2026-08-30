@@ -4,28 +4,29 @@ import { useState } from "react"
 import { Input } from "@/components/ui/input"
 import { Button } from "@/components/ui/button"
 import { Plus, Trash2 } from "lucide-react" // アイコン用（必要に応じて）
+import {SelectMenu} from "@/components/SelectMenu"
 
 export default function DynamicInputList() {
   // 入力値を管理する文字列の配列（初期値として空の入力を1つ用意）
-  const [inputs, setInputs] = useState<string[]>([""])
+  const [inputs, setInputs] = useState<{ from: string; fromAmount: number; to: string; toAmount: number }[]>([])
 
   // 入力値が変更されたときの処理
   const handleInputChange = (index: number, value: string) => {
     const newInputs = [...inputs]
-    newInputs[index] = value
+    newInputs[index] = { ...newInputs[index], from: value }
     setInputs(newInputs)
   }
 
   // 新しいInputフィールドを追加する処理
   const addInputField = () => {
-    setInputs([...inputs, ""])
+    setInputs([...inputs, { from: "", fromAmount: 0, to: "", toAmount: 0 }])
   }
 
   // 特定のInputフィールドを削除する処理
   const removeInputField = (index: number) => {
     // 最低1つは残したい場合は条件を追加
     if (inputs.length === 1) {
-      setInputs([""])
+      setInputs([{ from: "", fromAmount: 0, to: "", toAmount: 0 }])
       return
     }
     const newInputs = inputs.filter((_, i) => i !== index)
@@ -40,18 +41,47 @@ export default function DynamicInputList() {
   }
 
   return (
-    <div className="max-w-md mx-auto p-6 space-y-4">
+    <div className="w-[90%] mx-auto p-2 space-y-4">
       <form onSubmit={handleSubmit} className="space-y-4">
         <h2 className="text-lg font-semibold">項目リスト</h2>
         
         <div className="space-y-2">
           {inputs.map((value, index) => (
             <div key={index} className="flex items-center gap-2">
+              <SelectMenu
+                value={value.from}
+                selectProps={[
+                  { value: "test2", label: `項目 s` },
+                  { value: "test", label: `項目 d` }
+                ]}
+                onChange={(value) => {
+                  console.log("fromが変更されました:", value)
+                  const newInputs = [...inputs]
+                  newInputs[index] = { ...newInputs[index], from: value }
+                  console.log("newInputs:", newInputs)
+                  setInputs(newInputs)
+                  console.log("fromが変更されました:", inputs)
+                }}
+              />
               <Input
-                type="text"
+                type="number"
                 placeholder={`項目 ${index + 1}`}
-                value={value}
-                onChange={(e) => handleInputChange(index, e.target.value)}
+                value={value.fromAmount}
+                onChange={(e) => {
+                  const newInputs = [...inputs]
+                  newInputs[index] = { ...newInputs[index], fromAmount: Number(e.target.value) }
+                  setInputs(newInputs)
+                }}
+              />
+              <Input
+                type="number"
+                placeholder={`項目 ${index + 1}`}
+                value={value.toAmount}
+                onChange={(e) => {
+                  const newInputs = [...inputs]
+                  newInputs[index] = { ...newInputs[index], toAmount: Number(e.target.value) }
+                  setInputs(newInputs)
+                }}
               />
               <Button
                 type="button"

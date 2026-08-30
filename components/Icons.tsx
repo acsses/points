@@ -1,6 +1,7 @@
 "use client"
 import React, { useState, useMemo } from 'react';
-import * as Icons from '@icons-pack/react-simple-icons';
+import * as SimpleIcons from '@icons-pack/react-simple-icons';
+import * as LucideIcons from 'lucide-react'; // 1. Lucideをインポート
 
 // 1回あたりに追加表示するアイコン数
 const ITEMS_PER_PAGE = 100;
@@ -11,15 +12,28 @@ export default function IconGallery({onSelect}: {onSelect: (name: string) => voi
 
   // 1. 全てのアイコンコンポーネントをエントリー（名前とコンポーネントのペア）として取得
   const allIcons = useMemo(() => {
-  return Object.entries(Icons).filter(([name, component]) => {
-    // ① 名前が 'Si' から始まる
-    // ② コンポーネントの実体が『関数』または『オブジェクト（React.forwardRef等）』である
-    return (
-      name.startsWith('Si') &&
-      (typeof component === 'function' || typeof component === 'object')
-    );
-  });
-}, []);
+    // ① Simple Icons の抽出
+    const simpleIconsArray = Object.entries(SimpleIcons).filter(([name, component]) => {
+      return (
+        name.startsWith('Si') &&
+        (typeof component === 'function' || typeof component === 'object')
+      );
+    });
+
+    // ② Lucide Icons の抽出
+    const lucideIconsArray = Object.entries(LucideIcons).filter(([name, component]) => {
+      // Lucideに紛れ込むヘルパー関数や型定義(icons等)を除外するため、頭文字が大文字のものだけに絞る
+      // また、SimpleIconsと被らないように識別条件をセット
+      return (
+        /^[A-Z]/.test(name) &&
+        name !== 'icons' && 
+        (typeof component === 'function' || typeof component === 'object')
+      );
+    });
+
+    // ③ 2つの配列を結合して1つのリストにする
+    return [...simpleIconsArray, ...lucideIconsArray];
+  }, []);
 
   // 2. 検索キーワードでフィルタリング
   const filteredIcons = useMemo(() => {
@@ -90,11 +104,13 @@ export default function IconGallery({onSelect}: {onSelect: (name: string) => voi
                 backgroundColor: '#fff',
                 width: '80px',
                 textAlign: 'center',
+                cursor: 'pointer', // クリックできることが伝わるように追加
               }}
               onClick={() => onSelect(name)}
             >
-              {/* 各アイコンのデフォルト公式カラーを使用する場合は color="default" */}
+              {/* LucideとSimpleIconsの両方に綺麗に対応させるため color="black" を維持 */}
               <Component size={40} color="black" />
+              {/* 必要に応じて下にアイコン名を表示させたい場合はここに追加できます */}
             </div>
           );
         })}
